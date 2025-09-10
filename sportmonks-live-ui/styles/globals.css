@@ -1,0 +1,140 @@
+:root {
+  --bg: #0b1020;
+  --panel: #12172a;
+  --text: #e8eaf1;
+  --muted: #9aa4c7;
+  --ok: #1aa06d;
+  --bad: #d94343;
+  --border: #1f2540;
+  --sticky: rgba(18, 23, 42, 0.9);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #__next { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  padding: 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  margin-bottom: 12px;
+}
+
+.statusDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  margin-right: 8px;
+  display: inline-block;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+input.search {
+  background: #0e1530;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 10px;
+  outline: none;
+  min-width: 260px;
+}
+
+.tableWrap {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: auto;
+  background: var(--panel);
+  max-height: calc(100vh - 160px);
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: var(--sticky);
+  backdrop-filter: saturate(120%) blur(4px);
+  z-index: 5;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.1;
+  white-space: normal; /* allow multi-word headers to wrap */
+}
+
+thead th:first-child, tbody td:first-child { position: sticky; left: 0; background: var(--sticky); z-index: 6; }
+
+.badge {
+  border: 1px solid var(--border);
+  padding: 4px 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.columnsPanel {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.columnsPanel label {
+  border: 1px solid var(--border);
+  background: #0e1530;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.valueCell {
+  white-space: nowrap;
+}
+
+hr.sep {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 8px 0;
+}
